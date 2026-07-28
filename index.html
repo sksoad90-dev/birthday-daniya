@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Daniya</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff0080,#ff4da6,#ff85c1);
+overflow:hidden;
+}
+
+.card{
+width:340px;
+height:520px;
+background:#fff;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+position:relative;
+text-align:center;
+}
+
+.cover{
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,#ff0066,#ff4d94);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+transition:1s;
+z-index:5;
+cursor:pointer;
+}
+
+.cover h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.cover p{
+font-size:18px;
+opacity:.9;
+}
+
+.open{
+transform:translateY(-100%);
+}
+
+.content{
+padding:40px 25px;
+opacity:0;
+transition:1s;
+}
+
+.show{
+opacity:1;
+}
+
+.content h2{
+color:#ff0066;
+font-size:36px;
+margin-bottom:15px;
+}
+
+.content p{
+font-size:18px;
+line-height:1.7;
+color:#444;
+}
+
+.cake{
+font-size:80px;
+margin:20px 0;
+animation:bounce 1.2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-12px);
+}
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+
+button{
+margin-top:20px;
+padding:12px 24px;
+border:none;
+border-radius:30px;
+background:#ff0066;
+color:white;
+font-size:17px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff3385;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="cover" id="cover">
+<h1>🎁</h1>
+<p>Tap to Open</p>
+</div>
+
+<div class="content" id="content">
+
+<h2>Happy Birthday</h2>
+
+<h1 style="color:#ff0066;">Daniya ❤️</h1>
+
+<div class="cake">🎂</div>
+
+<p>
+May your life be filled with happiness,
+love and endless success.
+<br><br>
+Have an amazing birthday!
+✨🎉💖
+</p>
+
+<button onclick="alert('Happy Birthday Daniya! ❤️🎂')">
+Make a Wish ✨
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const cover=document.getElementById("cover");
+const content=document.getElementById("content");
+
+cover.onclick=()=>{
+
+cover.classList.add("open");
+
+setTimeout(()=>{
+content.classList.add("show");
+},700);
+
+confetti();
+hearts();
+
+};
+
+function hearts(){
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=Math.random()>0.5?"❤️":"💖";
+
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=3+Math.random()*4+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},7000);
+
+},300);
+
+}
+
+function confetti(){
+
+for(let i=0;i<180;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+
+c.style.background=
+`hsl(${Math.random()*360},100%,60%)`;
+
+c.style.animationDuration=
+2+Math.random()*3+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
